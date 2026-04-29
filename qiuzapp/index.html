@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Quiz</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+/* START + END */
+.start-screen, .end-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.start-screen button {
+  padding: 16px 30px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+
+/* QUIZ LAYOUT */
+.quiz {
+  display: none;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+/* LEFT SIDE CARD */
+.card {
+  width: 45%;
+  max-width: 500px;
+  margin-left: 5%;
+  padding: 30px;
+  border-radius: 20px;
+  background: #f8fafc;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* QUESTION */
+#question {
+  color: #1e3a8a;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+/* OPTIONS */
+.option {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #bfdbfe;
+}
+
+.correct { background: #22c55e !important; color: white; }
+.wrong { background: #ef4444 !important; color: white; }
+
+/* PROGRESS BAR */
+.progress {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #60a5fa, #3b82f6);
+  transition: width 0.5s ease;
+}
+
+/* TIMER */
+.timer {
+  margin-bottom: 10px;
+}
+
+/* RIGHT SPHERE */
+.sphere {
+  position: absolute;
+  right: 10%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #93c5fd, #3b82f6);
+  box-shadow: 0 0 80px rgba(59,130,246,0.6);
+  animation: float 3s infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(-40px); }
+  to { transform: translateY(40px); }
+}
+
+/* END */
+.end-screen button {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="start-screen">
+  <h1 style="color:#1e3a8a;">Programming Quiz</h1>
+  <button onclick="startQuiz()">Start Quiz</button>
+</div>
+
+<div class="quiz">
+  <div class="card">
+    <div class="progress"><div class="progress-bar"></div></div>
+    <div class="timer">Time: <span id="time">10</span></div>
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+  </div>
+
+  <div class="sphere"></div>
+</div>
+
+<div class="end-screen" style="display:none;">
+  <h1 id="result"></h1>
+  <p id="rank"></p>
+  <button onclick="restart()">Restart</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
